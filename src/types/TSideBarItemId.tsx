@@ -1,0 +1,1 @@
+export type TSidebarItemId = "dashboard" | "historial" | "alertas";
