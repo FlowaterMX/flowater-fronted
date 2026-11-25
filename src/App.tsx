@@ -6,12 +6,10 @@ import Dashboard from "./pages/Dashboard";
 function App() {
   return (
     <>
-      <div className="md:px-10 mt-5">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
     </>
   );
 }
