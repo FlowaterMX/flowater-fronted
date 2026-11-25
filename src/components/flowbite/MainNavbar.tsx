@@ -24,6 +24,7 @@ const dashboardButtonStyles = `
     bg-primario! text-white!
     dark:bg-white! dark:text-primario!
     cursor-pointer gap-2
+    py-2 px-4 rounded-full
 `;
 
 function MainNavbar() {
@@ -71,7 +72,7 @@ function MainNavbar() {
                     <li className="md:hidden mt-2 flex justify-center">
                         <Link
                             to="/dashboard"
-                            className={`hidden md:inline-flex ${dashboardButtonStyles}`}
+                            className={`md:hidden ${dashboardButtonStyles}`}
                         >
                             <FontAwesomeIcon icon={faGripVertical} className="text-xl" />
                             Dashboard
