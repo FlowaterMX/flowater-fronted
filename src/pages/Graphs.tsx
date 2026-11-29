@@ -1,19 +1,9 @@
-import { useEffect, useState } from "react";
-import GraphSkeleton from "../components/organism/SkeletonGraph"; // ajusta la ruta si es necesario
 import TodayConsuption from "../components/organism/TodayComsuption";
-
-/* Ajusta estos tipos a lo que realmente devuelve tu API */
-interface GraphData {
-    flujoActual: unknown;
-    consumoHoy: unknown;
-    estadoTuberia: unknown;
-    flujoTiempoReal: unknown[];
-    alertas: unknown[];
-    consumoPorHora: unknown[];
-    consumoSemanal: unknown[];
-    consumoMensual: unknown[];
-    historial: unknown[];
-}
+import ActualFlow from '../components/organism/ActualFlow';
+import ConsumptionPerHourChart from "../components/organism/ConsumptionPerHourChart";
+import ConsumptionPerMothChart from '../components/organism/ConsumptionPerMoth';
+import ConsumptionPerWeekChart from "../components/organism/ConsumptionPerWeek";
+import FlowPerHourChart from '../components/organism/FlowPerHour';
 
 /* Hook que espera TODAS las peticiones antes de marcar listo */
 
@@ -22,6 +12,7 @@ export default function Graph() {
         <div className="space-y-6">
             {/* Fila 1: tarjetas de resumen */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 ">
+                <ActualFlow></ActualFlow>
                 <TodayConsuption></TodayConsuption>
                 {/* <ConsumoHoyCard data={data.consumoHoy} /> */}
                 {/* <EstadoTuberiaCard data={data.estadoTuberia} /> */}
@@ -30,16 +21,20 @@ export default function Graph() {
             {/* Fila 2: tiempo real + alertas */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <div className="lg:col-span-2">
-                    {/* <FlujoTiempoRealChart data={data.flujoTiempoReal} /> */}
+                    <FlowPerHourChart />
                 </div>
+
                 {/* <AlertasCard data={data.alertas} /> */}
             </div>
 
             {/* Fila 3: consumo por hora, semanal y mensual */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {/* <ConsumoPorHoraChart data={data.consumoPorHora} /> */}
+                <ConsumptionPerHourChart />
                 {/* <ConsumoSemanalChart data={data.consumoSemanal} /> */}
+                <ConsumptionPerWeekChart />
                 {/* <ConsumoMensualChart data={data.consumoMensual} /> */}
+                <ConsumptionPerMothChart />
             </div>
 
             {/* Fila 4: historial + consejo */}
