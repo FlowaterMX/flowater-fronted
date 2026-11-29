@@ -24,3 +24,17 @@ html.dark {
 .logoFont {
     font-family: var(--font-logo);
 }
+
+@keyframes wave-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.wave-move {
+    animation: wave-move 6s linear infinite;
+}
