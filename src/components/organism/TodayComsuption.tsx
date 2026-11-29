@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import CardSurface from '../atom/CardSurface';
 import { StatCardSkeleton } from "../molecule/StatCardSkeleton";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
@@ -12,15 +11,15 @@ export default function TodayConsuption() {
         false
     )
 
-    const [{ l_min, percentage }, setState] = useState({ //Esto facilita para no crear un useState por cada variable.
-        l_min: 10,
+    const [{ liters, percentage }, setState] = useState({ //Esto facilita para no crear un useState por cada variable.
+        liters: 10,
         percentage: 50
     })
 
 
     useEffect(() => {
         async function fetchAwait() {
-            const response = await fetch('http://localhost:3000/flow/today')
+            const response = await fetch('http://localhost:3000/consumption/today');
             const data = await response.json();
 
             if (data.error) {
@@ -30,22 +29,15 @@ export default function TodayConsuption() {
             }
 
             setState({
-                l_min: data.l_min,
+                liters: data.liters,
                 percentage: data.percentage
             })
 
             setReady(true);
         }
 
-        const id = setInterval(() => { //este inervalo es cada cuanto llamamos la DATA.
-            fetchAwait();
-        }, 5000)
-
-        return () => clearInterval(id); //esto se hace para limpiar la memoria
-
+        fetchAwait();
     }, [])
-
-    console.log(l_min, percentage);
 
     if (!ready) return (<StatCardSkeleton />);
 
@@ -62,7 +54,7 @@ export default function TodayConsuption() {
                         calendar_today
                     </span>
                     <span className="mt-3 text-xl font-bold">Consumo de hoy</span>
-                    <span className="text-3xl font-bold">{l_min} L</span>
+                    <span className="text-3xl font-bold">{liters} L</span>
                     <div className="flex items-center gap-2 text-green-400 text-xl">
                         <FontAwesomeIcon icon={faArrowDown} />
                         <span>{percentage} %</span><p className="text-black"> que ayer</p>
