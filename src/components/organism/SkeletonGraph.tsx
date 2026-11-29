@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ChartHeader from "../atom/ChartHeader";
 
 /* ---------- Primitivas ---------- */
 
@@ -15,41 +16,11 @@ function Card({ className = "", children }: { className?: string; children: Reac
 }
 
 /* Título con ícono + selector (ej. "Última hora", "7 días") */
-function ChartHeader({ withSelect = true }: { withSelect?: boolean }) {
-    return (
-        <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-                <Bone className="h-6 w-6" />
-                <Bone className="h-5 w-40" />
-            </div>
-            {withSelect && <Bone className="h-7 w-24 rounded-full" />}
-        </div>
-    );
-}
+
 
 
 /* ---------- Gráfica de líneas grande (tiempo real) ---------- */
 
-function RealTimeChartSkeleton() {
-    return (
-        <Card className="lg:col-span-2">
-            <ChartHeader />
-            <div className="flex h-64 gap-4">
-                <div className="flex flex-col justify-between py-1">
-                    {Array.from({ length: 4 }).map((_, i) => (
-                        <Bone key={i} className="h-3 w-6" />
-                    ))}
-                </div>
-                <Bone className="h-full flex-1 rounded-lg" />
-            </div>
-            <div className="mt-3 flex justify-between pl-10">
-                {Array.from({ length: 7 }).map((_, i) => (
-                    <Bone key={i} className="h-3 w-9" />
-                ))}
-            </div>
-        </Card>
-    );
-}
 
 /* ---------- Alertas ---------- */
 
@@ -172,7 +143,6 @@ export default function GraphSkeleton() {
 
             {/* Fila 2: tiempo real + alertas */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <RealTimeChartSkeleton />
                 <AlertsSkeleton />
             </div>
 
