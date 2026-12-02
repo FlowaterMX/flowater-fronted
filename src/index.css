@@ -9,6 +9,8 @@
     --font-sans: "Inter", sans-serif;
     --font-logo: "Capriola", sans-serif;
     --color-primario: #0A3146;
+    --animate-slide-in: slide-in 0.4s ease-out both;
+    --animate-dismiss: dismiss 0.4s ease-in forwards;
 }
 
 html {
@@ -37,4 +39,27 @@ html.dark {
 
 .wave-move {
     animation: wave-move 6s linear infinite;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dismiss {
+    to {
+        opacity: 0;
+        transform: translateY(-30px);
+        margin-top: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        max-height: 0;
+    }
 }
