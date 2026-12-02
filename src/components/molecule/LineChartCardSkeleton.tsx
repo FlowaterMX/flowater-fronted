@@ -4,7 +4,7 @@ import StatCard from "../atom/StatCard";
 
 export default function LineChartCardSkeleton() {
     return (
-        <StatCard className="lg:col-span-2">
+        <StatCard className="lg:col-span-1">
             <ChartHeader />
             <div className="flex h-64 gap-4">
                 <div className="flex flex-col justify-between py-1">
