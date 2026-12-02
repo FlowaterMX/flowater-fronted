@@ -6,6 +6,7 @@ import ConsumptionPerWeekChart from "../components/organism/ConsumptionPerWeek";
 import FlowPerHourChart from '../components/organism/FlowPerHour';
 import TodayFlow from "../components/organism/TodayFlow";
 import PipelineStateCard from "../components/organism/PipelineStateCard";
+import AlertNotification from '../components/atom/Alerts';
 
 /* Hook que espera TODAS las peticiones antes de marcar listo */
 
@@ -27,6 +28,8 @@ export default function Graph() {
                 </div>
 
                 {/* <AlertasCard data={data.alertas} /> */}
+                <AlertNotification />
+
             </div>
 
             {/* Fila 3: consumo por hora, semanal y mensual */}
