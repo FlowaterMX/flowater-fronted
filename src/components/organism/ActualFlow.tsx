@@ -3,8 +3,12 @@ import { StatCardSkeleton } from "../molecule/StatCardSkeleton";
 import StatCard from "../atom/StatCard";
 import WaveCard from '../atom/WaveCard';
 
-export default function ActualFlow() {
+type FlowData = {
+    flow: number | null;
+    timestamp: string;
+}
 
+export default function ActualFlow() { 
     const [ready, setReady] = useState(
         false
     )
@@ -13,6 +17,17 @@ export default function ActualFlow() {
         l_min: 10,
         percentage: 50
     })
+
+    
+
+    useEffect(() => {
+        const socket = new WebSocket("ws://localhost:3000/flow/live");
+
+        socket.onmessage = (e) => {
+            const {flow, timestamp} = JSON.parse(e.data) as FlowData;
+            console.log(flow, timestamp);
+        };
+    }, [])
 
     useEffect(() => {
         async function fetchAwait() {
