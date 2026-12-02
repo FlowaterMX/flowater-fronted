@@ -26,6 +26,13 @@ export default function ActualFlow() {
         socket.onmessage = (e) => {
             const {flow, timestamp} = JSON.parse(e.data) as FlowData;
             console.log(flow, timestamp);
+
+            if(!flow){
+                setReady(false);
+                console.log("Error al obtener la data");
+
+                return;
+            }
         };
     }, [])
 
