@@ -37,7 +37,6 @@ export default function ActualFlow() {
     if (!ready) return (<StatCardSkeleton />);
 
     return (
-
         <StatCard className="relative">
             <div className="relative z-10 flex flex-col gap-3">
                 <span className="material-symbols-outlined text-4xl! text-blue-500">
