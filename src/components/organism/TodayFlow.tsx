@@ -51,7 +51,7 @@ export default function TodayFlow() {
           <span className='material-symbols-rounded text-4xl! text-blue-500'>
             calendar_today
           </span>
-          <span className='mt-3 text-xl font-bold'>Estado del flujo</span>
+          <span className='mt-3 text-xl font-bold'>Promedio de flujo</span>
           <span className='text-3xl font-bold'>{liters} L/min</span>
           <div className='flex items-center gap-2 text-green-400 text-xl'>
             <FontAwesomeIcon icon={faArrowDown} />
