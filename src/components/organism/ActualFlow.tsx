@@ -9,14 +9,8 @@ type FlowData = {
 }
 
 export default function ActualFlow() { 
-    const [ready, setReady] = useState(
-        false
-    )
-
-    const [{ l_min, percentage }, setState] = useState({ //Esto facilita para no crear un useState por cada variable.
-        l_min: 10,
-        percentage: 50
-    })
+    const [ready, setReady] = useState(false);
+    const [lMin, setLMin] = useState(0);
 
     
 
@@ -24,8 +18,7 @@ export default function ActualFlow() {
         const socket = new WebSocket("ws://localhost:3000/flow/live");
 
         socket.onmessage = (e) => {
-            const {flow, timestamp} = JSON.parse(e.data) as FlowData;
-            console.log(flow, timestamp);
+            const {flow} = JSON.parse(e.data) as FlowData;
 
             if(!flow){
                 setReady(false);
@@ -34,7 +27,7 @@ export default function ActualFlow() {
                 return;
             }
 
-            setState({l_min: flow, percentage: 0});
+            setLMin(flow);
             setReady(true);
         };
     }, [])
@@ -52,7 +45,7 @@ export default function ActualFlow() {
                 </span>
 
                 <span className="mt-3 text-xl font-bold">Flujo actual</span>
-                <span className="text-3xl font-bold">{l_min} L/min</span>
+                <span className="text-3xl font-bold">{lMin} L/min</span>
             </div>
             <WaveCard />
         </StatCard>
