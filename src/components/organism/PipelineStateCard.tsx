@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import StatCard from '../atom/StatCard';
+import { StatCardSkeleton } from '../molecule/StatCardSkeleton';
 
 const PipelineStateCard = () => {
   const [okState, setOkState] = useState(true);
@@ -27,6 +28,8 @@ const PipelineStateCard = () => {
 
     fetchUnseenAlerts();
   }, []);
+
+  if (!ready) return <StatCardSkeleton />;
 
   return (
     <StatCard>
