@@ -162,8 +162,6 @@ export default function FlowPerHourChart() {
                 return;
             }
 
-            console.log(data);
-
             setFlow(data);
             setReady(true);
         }
