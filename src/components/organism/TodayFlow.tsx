@@ -52,7 +52,7 @@ export default function TodayFlow() {
             calendar_today
           </span>
           <span className='mt-3 text-xl font-bold'>Estado del flujo</span>
-          <span className='text-3xl font-bold'>{liters} L</span>
+          <span className='text-3xl font-bold'>{liters} L/min</span>
           <div className='flex items-center gap-2 text-green-400 text-xl'>
             <FontAwesomeIcon icon={faArrowDown} />
             <span>{percentage} %</span>
