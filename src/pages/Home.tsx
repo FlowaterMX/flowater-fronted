@@ -77,7 +77,6 @@ function Home() {
                             normal. Flowater te ayuda a tomar decisiones simples para cuidar cada gota.
                         </p>
 
-                        <ButtonF text="Saber más" color="light" size="xl" />
                     </div>
                 </CardSurface>
 
