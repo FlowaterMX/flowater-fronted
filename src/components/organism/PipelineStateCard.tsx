@@ -1,6 +1,33 @@
+import { useEffect, useState } from 'react';
 import StatCard from '../atom/StatCard';
 
 const PipelineStateCard = () => {
+  const [okState, setOkState] = useState(true);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const fetchUnseenAlerts = async () => {
+      const resp = await fetch('http://localhost:3000/alerts/unseen');
+      const data = await resp.json();
+
+      if (data.error) {
+        setReady(false);
+        console.log('Error de data');
+        return;
+      }
+
+      if (data.length > 0) {
+        setOkState(false);
+      } else {
+        setOkState(true);
+      }
+
+      setReady(true);
+    };
+
+    fetchUnseenAlerts();
+  }, []);
+
   return (
     <StatCard>
       <div className='flex flex-col gap-3 relative'>
