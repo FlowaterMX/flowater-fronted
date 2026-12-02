@@ -65,7 +65,7 @@ export default function Alerts() {
                             type="ok"
                         />
 
-                        <img src={allGood} alt="allGood_svg" />
+                        {/* <img src={allGood} alt="allGood_svg" className="max-w-20 mb-auto" /> */}
                     </>
                 )}
             </div>
