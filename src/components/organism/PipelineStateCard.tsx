@@ -39,13 +39,24 @@ const PipelineStateCard = () => {
         </span>
         <span className='mt-3 text-xl font-bold'>Estado de la tubería</span>
         <div className='text-3xl font-bold'>
-          <span className='material-symbols-outlined text-green-400 mr-2 text-2xl!'>
-            check_circle
-          </span>
-          <span>Normal</span>
+          {okState ? (
+            <>
+              <span className='material-symbols-outlined text-green-400 mr-2 text-3xl!'>
+                check_circle
+              </span>
+              <span>Normal</span>
+            </>
+          ) : (
+            <>
+              <span className='material-symbols-outlined text-red-700 mr-2 text-3xl!'>
+                warning
+              </span>
+              <span>Riesgo</span>
+            </>
+          )}
         </div>
         <span className='flex items-center gap-2 text-lg'>
-          Sin anomalías detectadas
+          {okState ? 'Sin anomalías detectadas' : 'Tienes alertas sin revisar'}
         </span>
       </div>
     </StatCard>
