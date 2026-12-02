@@ -1,1 +1,1 @@
-export type TSidebarItemId = "dashboard" | "historial" | "alertas";
+export type TSidebarItemId = "dashboard" | "historial";
