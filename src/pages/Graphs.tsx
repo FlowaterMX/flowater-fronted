@@ -5,6 +5,7 @@ import ConsumptionPerMothChart from '../components/organism/ConsumptionPerMoth';
 import ConsumptionPerWeekChart from "../components/organism/ConsumptionPerWeek";
 import FlowPerHourChart from '../components/organism/FlowPerHour';
 import TodayFlow from "../components/organism/TodayFlow";
+import PipelineStateCard from "../components/organism/PipelineStateCard";
 
 /* Hook que espera TODAS las peticiones antes de marcar listo */
 
@@ -15,9 +16,8 @@ export default function Graph() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 ">
                 <ActualFlow></ActualFlow>
                 <TodayConsuption></TodayConsuption>
+                <PipelineStateCard />
                 <TodayFlow />
-                {/* <ConsumoHoyCard data={data.consumoHoy} /> */}
-                {/* <EstadoTuberiaCard data={data.estadoTuberia} /> */}
             </div>
 
             {/* Fila 2: tiempo real + alertas */}
