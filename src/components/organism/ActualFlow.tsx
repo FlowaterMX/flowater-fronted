@@ -33,30 +33,13 @@ export default function ActualFlow() {
 
                 return;
             }
+
+            setState({l_min: flow, percentage: 0});
+            setReady(true);
         };
     }, [])
 
-    useEffect(() => {
-        async function fetchAwait() {
-            const response = await fetch("http://localhost:3000/flow/today"); //este endpoint debe ser el del sensor EN VIVO
-            const data = await response.json();
-
-            if (data.error) {
-                setReady(false);
-                console.log("Error al obtener la data");
-                return;
-            }
-
-            setState({
-                l_min: data.l_min,
-                percentage: data.percentage
-            })
-
-            setReady(true);
-        }
-
-        fetchAwait();
-    }, [])
+    
 
     if (!ready) return (<StatCardSkeleton />);
 
