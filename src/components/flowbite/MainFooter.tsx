@@ -15,10 +15,13 @@ import { useState } from 'react';
 import { CustomModal } from '../atom/CustomModal';
 import TeamMembers from '../organism/TeamMembers';
 import ODS6 from '../atom/ODS6';
+import TeacherCards from '../atom/Teachers';
 
 export function MainFooter() {
     const [openModal, setOpenModal] = useState(false);
     const [openODSModal, setOpenODSModal] = useState(false);
+    const [openTeachersModal, setOpenTeachersModal] = useState(false);
+
     return (
         <>
             <Footer container className='bg-[#09304a] dark:bg-primario mt-10 rounded-t-4xl rounded-b-none'>
@@ -49,7 +52,11 @@ export function MainFooter() {
                                         className="text-left hover:underline cursor-pointer">
                                         Equipo
                                     </button>
-                                    <FooterLink href="#">Profesores</FooterLink>
+                                    <button
+                                        onClick={() => setOpenTeachersModal(true)}
+                                        className="text-left hover:underline cursor-pointer">
+                                        Profesores
+                                    </button>
                                 </FooterLinkGroup>
                             </div>
                             <div>
@@ -99,6 +106,18 @@ export function MainFooter() {
             >
                 <div className="text-gray-700 dark:text-gray-300">
                     <ODS6 />
+                </div>
+            </CustomModal>
+
+            <CustomModal
+                show={openTeachersModal}
+                onClose={() => setOpenTeachersModal(false)}
+                title="Profesores que compartieron su conocimiento"
+                size="4xl"
+                footer={false}
+            >
+                <div className="text-gray-700 dark:text-gray-300">
+                    <TeacherCards />
                 </div>
             </CustomModal>
 
