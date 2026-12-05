@@ -64,7 +64,7 @@ export default function NotificationsHistory() {
             </h1>
 
             {ready ? (
-                <NotificationsHistoryTable data={dataa}></NotificationsHistoryTable>
+                <NotificationsHistoryTable data={notifications}></NotificationsHistoryTable>
             ) : (
                 <NotificationsHistoryTableSkeleton />
             )}
