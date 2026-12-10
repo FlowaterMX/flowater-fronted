@@ -5,10 +5,6 @@ export default function PopNotification() {
     useEffect(() => {
         const websocket = new WebSocket('ws://localhost:3000/alerts/live')
 
-        websocket.onopen = () => {
-            console.log('Websocket Conectado')
-        }
-
         websocket.onmessage = (event) => {
             const alerta = JSON.parse(event.data);
             toast.error(alerta.message, {

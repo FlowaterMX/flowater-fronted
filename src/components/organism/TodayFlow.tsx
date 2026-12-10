@@ -19,8 +19,6 @@ export default function TodayFlow() {
 
       const data = await response.json();
 
-      console.log(response.status);
-
       if (data?.error) {
         setReady(false);
         console.log('Error');
