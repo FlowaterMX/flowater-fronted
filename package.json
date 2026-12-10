@@ -2,6 +2,12 @@
   "name": "flowater-frontend",
   "private": true,
   "version": "0.0.0",
+  "description": "Frontend de Flowater, monitor de consumo de agua IoT",
+  "author": "Diego Rogelio Robles del Valle",
+  "contributors": [
+    "Luis Alberto Cervantes García",
+    "Ulises Cruz Román"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
