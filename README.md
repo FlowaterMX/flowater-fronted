@@ -2,13 +2,15 @@
 
 Interfaz web de Flowater, un monitor de consumo de agua IoT.
 
+![Dashboard de Flowater](https://lh3.googleusercontent.com/d/1GDg9RYs6M0uJYpkYCvnHaXgcPpIZYv67)
+
 ## Funciones principales
 
 - Página de inicio con presentación del proyecto, equipo y contacto.
 - Dashboard con flujo de agua en tiempo real (WebSocket).
-- Flujo del día y estado de la tubería según las alertas pendientes.
-- Gráficas de consumo por hora, por semana y por mes.
-- Alertas emergentes en vivo e historial de notificaciones.
+- Consumo del día, flujo promedio y estado de la tubería según las alertas pendientes.
+- Gráficas de flujo de la última hora y de consumo por hora, semana y mes.
+- Panel de alertas, avisos emergentes en vivo e historial de notificaciones.
 
 ## Stack
 
